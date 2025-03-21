@@ -1,0 +1,2 @@
+python-dotenv==1.0.1
+bugsink==1.4.1
