@@ -73,7 +73,7 @@ EMAIL_PORT = env("EMAIL_PORT")
 EMAIL_USE_TLS = env("EMAIL_USE_TLS") == "True"
 EMAIL_USE_SSL = env("EMAIL_USE_SSL") == "True"
 
-SERVER_EMAIL = DEFAULT_FROM_EMAIL = "Bugsink <bugsink@example.org>"
+SERVER_EMAIL = DEFAULT_FROM_EMAIL = "Bugsink <bugsink@gestsis.ch>"
 
 # constants for "create by" (user/team/project) settings
 CB_ANYBODY = "CB_ANYBODY"
