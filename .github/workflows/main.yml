@@ -35,7 +35,7 @@ jobs:
         run: ssh staging "cd ~/apps/bugsink.gestsis.ch && git pull"
 
       - name: Install dependencies
-        run: ssh staging "cd ~/apps/bugsink.gestsis.ch && source ~/virtualenv/apps/bugsink.gestsis.ch/3.13/bin/activate && pip install -r requirements.txt"
+        run: ssh staging "cd ~/apps/bugsink.gestsis.ch && source ~/virtualenv/apps/bugsink.gestsis.ch/3.13/bin/activate && pip install -r requirements.txt && bugsink-manage migrate"
 
       - name: Restart server
         run: ssh staging "touch ~/apps/bugsink.gestsis.ch/tmp/restart.txt"
