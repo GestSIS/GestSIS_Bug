@@ -31,8 +31,7 @@ USE_X_REAL_IP = True
 # X_FORWARDED_FOR_PROXY_COUNT = 1
 
 
-# In the singleserver production setup, the database is SQLite. The single (unix) user is named `bugsink` and we put
-# the database in its home directory:
+# Database configuration: MySQL for main data, SQLite for snappea task queue
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -47,7 +46,6 @@ DATABASES = {
         "NAME": "/home/sishs/apps/bugsink.gestsis.ch/snappea.sqlite3",
     },
 }
-# DATABASES["snappea"]["NAME"] = '/home/bugsink/snappea.sqlite3'
 
 # Set SENTRY_DSN to track any errors in the Bugsink code itself ("eating your own dogfood").
 SENTRY_DSN = env("SENTRY_DSN")
@@ -106,7 +104,7 @@ BUGSINK = {
     # "MAX_EVENT_COMPRESSED_SIZE": 200 * _KIBIBYTE,
     # "MAX_ENVELOPE_SIZE": 100 * _MEBIBYTE,
     # "MAX_ENVELOPE_COMPRESSED_SIZE": 20 * _MEBIBYTE,
-    "INGEST_STORE_BASE_DIR": "/home/bugsink/ingestion",
+    "INGEST_STORE_BASE_DIR": "/home/sishs/apps/bugsink.gestsis.ch/ingestion",
     # Optionally, you can set the following to True to further minimize information exposure in the UI. (The default is
     # False, which we've judged to still not expose too much in most cases, but you might have different requirements.)
     "MINIMIZE_INFORMATION_EXPOSURE": False,
