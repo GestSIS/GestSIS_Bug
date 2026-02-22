@@ -42,7 +42,10 @@ DATABASES = {
         "HOST": env("DATABASE_HOST"),
         "PORT": env("DATABASE_PORT"),
     },
-    "snappea": {},
+    "snappea": {
+        "ENGINE": "bugsink.timed_sqlite_backend",
+        "NAME": "/home/sishs/apps/bugsink.gestsis.ch/snappea.sqlite3",
+    },
 }
 # DATABASES["snappea"]["NAME"] = '/home/bugsink/snappea.sqlite3'
 
