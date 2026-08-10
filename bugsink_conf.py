@@ -86,7 +86,7 @@ CB_NOBODY = "CB_NOBODY"
 
 BUGSINK = {
     # The URL where the Bugsink instance is hosted. This is used in the email notifications and to construct DSNs.
-    "BASE_URL": "https://bugsink.gestsis.ch",  # no trailing slash
+    "BASE_URL": env("BASE_URL"),  # no trailing slash
     # you can customize this as e.g. "My Bugsink" or "Bugsink for My Company"
     "SITE_TITLE": "GestSIS Bugsink",
     # Settings for Users, Teams and Projects
@@ -110,7 +110,10 @@ BUGSINK = {
     "MINIMIZE_INFORMATION_EXPOSURE": False,
 }
 
-ALLOWED_HOSTS = deduce_allowed_hosts(BUGSINK["BASE_URL"])
+_deduced_allowed_hosts = deduce_allowed_hosts(BUGSINK["BASE_URL"])
+
+# Overridable via .env so extra/alias hosts can be added without a code deploy.
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=_deduced_allowed_hosts)
 
 # Alternatively, you can set the ALLOWED_HOSTS manually:
 # ALLOWED_HOSTS = ["bugsink.gestsis.ch"]
