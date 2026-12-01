@@ -108,6 +108,9 @@ BUGSINK = {
     # Optionally, you can set the following to True to further minimize information exposure in the UI. (The default is
     # False, which we've judged to still not expose too much in most cases, but you might have different requirements.)
     "MINIMIZE_INFORMATION_EXPOSURE": False,
+    # Événements supprimés après 6 mois par `bugsink-manage vacuum` (cron.sh) : ils peuvent contenir des données
+    # personnelles. Les issues restent (compteurs, première apparition), seul le détail des occurrences disparaît.
+    "MAX_EVENT_AGE_DAYS": 180,
 }
 
 _deduced_allowed_hosts = deduce_allowed_hosts(BUGSINK["BASE_URL"])
