@@ -40,6 +40,8 @@ DATABASES = {
         "PASSWORD": env("DATABASE_PASSWORD"),
         "HOST": env("DATABASE_HOST"),
         "PORT": env("DATABASE_PORT"),
+        # Mode strict : une valeur trop longue provoque une erreur au lieu d'être tronquée en silence
+        "OPTIONS": {"init_command": "SET sql_mode='STRICT_TRANS_TABLES'"},
     },
     "snappea": {
         "ENGINE": "bugsink.timed_sqlite_backend",
