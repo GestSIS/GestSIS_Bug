@@ -5,3 +5,4 @@ __pycache__
 static/*
 favicon.ico
 vacuum.log
+.venv

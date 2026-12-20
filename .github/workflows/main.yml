@@ -10,7 +10,7 @@ on:
 
 permissions: {}
 
-# Jamais deux déploiements en parallèle sur le serveur (git pull, pip, migrations)
+# Jamais deux déploiements en parallèle sur le serveur (git pull, uv sync, migrations)
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -52,7 +52,7 @@ jobs:
         run: ssh staging "cd ~/apps/bugsink.gestsis.ch && git pull"
 
       - name: Install dependencies
-        run: ssh staging "cd ~/apps/bugsink.gestsis.ch && source ~/virtualenv/apps/bugsink.gestsis.ch/3.13/bin/activate && pip install -r requirements.txt && bugsink-manage migrate && bugsink-manage migrate --database=snappea"
+        run: ssh staging "cd ~/apps/bugsink.gestsis.ch && source ~/virtualenv/apps/bugsink.gestsis.ch/3.13/bin/activate && uv sync --active --no-dev --locked && bugsink-manage migrate && bugsink-manage migrate --database=snappea"
 
       - name: Restart server
         run: ssh staging "touch ~/apps/bugsink.gestsis.ch/tmp/restart.txt"
