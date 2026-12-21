@@ -15,28 +15,28 @@ Bugsink collecte les erreurs des applications GestSIS. Il est compatible avec le
 
 ## Fichiers
 
-| Fichier | Rôle |
-| --- | --- |
-| `bugsink_conf.py` | Configuration de Bugsink |
-| `pyproject.toml`, `uv.lock` | Dépendances, verrouillées avec leurs empreintes |
-| `passenger_wsgi.py` | Point d'entrée de Passenger |
-| `cron.sh` | Nettoyage quotidien |
-| `.github/workflows/main.yml` | Déploiement |
+| Fichier                      | Rôle                                            |
+| ---------------------------- | ----------------------------------------------- |
+| `bugsink_conf.py`            | Configuration de Bugsink                        |
+| `pyproject.toml`, `uv.lock`  | Dépendances, verrouillées avec leurs empreintes |
+| `passenger_wsgi.py`          | Point d'entrée de Passenger                     |
+| `cron.sh`                    | Nettoyage quotidien                             |
+| `.github/workflows/main.yml` | Déploiement                                     |
 
 ## Configuration
 
 Les valeurs propres au serveur sont dans un fichier `.env`, à la racine du projet. Il n'est jamais commité.
 
-| Variable | Contenu |
-| --- | --- |
-| `SECRET_KEY` | Clé secrète de Django |
-| `BASE_URL` | URL publique, sans `/` final |
-| `ALLOWED_HOSTS` | Facultatif, noms d'hôte acceptés, séparés par des virgules. Déduit de `BASE_URL` par défaut |
-| `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_HOST`, `DATABASE_PORT` | Connexion MySQL |
-| `EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` pour un envoi SMTP |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Serveur SMTP |
-| `EMAIL_USE_SSL`, `EMAIL_USE_TLS` | `true` ou `false`, une seule des deux à `true` : SSL pour le port 465, TLS pour le port 587 |
-| `SENTRY_DSN` | Projet qui reçoit les erreurs de Bugsink lui-même |
+| Variable                                                                                | Contenu                                                                                     |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `SECRET_KEY`                                                                            | Clé secrète de Django                                                                       |
+| `BASE_URL`                                                                              | URL publique, sans `/` final                                                                |
+| `ALLOWED_HOSTS`                                                                         | Facultatif, noms d'hôte acceptés, séparés par des virgules. Déduit de `BASE_URL` par défaut |
+| `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD`, `DATABASE_HOST`, `DATABASE_PORT` | Connexion MySQL                                                                             |
+| `EMAIL_BACKEND`                                                                         | `django.core.mail.backends.smtp.EmailBackend` pour un envoi SMTP                            |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`                    | Serveur SMTP                                                                                |
+| `EMAIL_USE_SSL`, `EMAIL_USE_TLS`                                                        | `true` ou `false`, une seule des deux à `true` : SSL pour le port 465, TLS pour le port 587 |
+| `SENTRY_DSN`                                                                            | Projet qui reçoit les erreurs de Bugsink lui-même                                           |
 
 Sauf `ALLOWED_HOSTS`, toutes ces variables doivent être présentes : sinon, Bugsink ne démarre pas.
 
@@ -63,11 +63,6 @@ uv lock
 
 Commiter `pyproject.toml` et `uv.lock` ensemble : le déploiement échoue s'ils ne correspondent pas.
 
-Avant une nouvelle version de Bugsink, lire son [changelog](https://github.com/bugsink/bugsink/blob/main/CHANGELOG.md) et s'assurer d'avoir une sauvegarde récente de la base : les migrations sont appliquées automatiquement.
-
-### Cas particulier : `mysqlclient`
-
-Ce paquet n'a pas de version précompilée pour Linux : il est compilé sur le serveur, à chaque changement de version ou quand le virtualenv est recréé. Les fichiers de développement de MySQL (`mysql.h`) doivent donc y rester installés, sinon le déploiement échoue.
 
 ## Maintenance
 
