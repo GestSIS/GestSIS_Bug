@@ -67,10 +67,7 @@ Avant une nouvelle version de Bugsink, lire son [changelog](https://github.com/b
 
 ### Cas particulier : `mysqlclient`
 
-**Ne pas changer sa version sans préparation.** Ce paquet doit être compilé sur le serveur, où il manque les fichiers de développement de MySQL (`mysql.h`). La version 2.2.7 fonctionne parce qu'elle est déjà installée.
-
-- Dependabot ignore ce paquet, y compris pour les mises à jour de sécurité : elles sont à surveiller à la main.
-- Recréer le virtualenv, par exemple pour changer de version de Python, demande aussi de le recompiler.
+Ce paquet n'a pas de version précompilée pour Linux : il est compilé sur le serveur, à chaque changement de version ou quand le virtualenv est recréé. Les fichiers de développement de MySQL (`mysql.h`) doivent donc y rester installés, sinon le déploiement échoue.
 
 ## Maintenance
 
