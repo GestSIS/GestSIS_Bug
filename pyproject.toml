@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Instance Bugsink de GestSIS (suivi des erreurs)."
 requires-python = ">=3.13"
 dependencies = [
-    "bugsink==2.7.3",
+    "bugsink==2.7.4",
     "django-environ==0.14.0",
     "mysqlclient==2.3.2",
 ]
